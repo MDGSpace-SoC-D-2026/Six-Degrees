@@ -1,4 +1,6 @@
 .venv/
+.vscode/
+verify_nvidia.py
 .env
 __pycache__/
 *.pyc
