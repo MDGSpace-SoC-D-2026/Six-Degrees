@@ -4,3 +4,5 @@ verify_nvidia.py
 .env
 __pycache__/
 *.pyc
+seed_data.json
+seed.py

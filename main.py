@@ -1,10 +1,12 @@
 from db import check_cache, save_verdict
 from verify import evaluate_connection
 from search import format_snippets, search_connection
-
+from wiki import get_canonical_title
 
 def verify_connection(person_a: str, person_b: str, relation_type: str) -> dict:
-    # Tier 0: Check Neon PostgreSQL cache first (0 API credits)
+    person_a = get_canonical_title(person_a) or person_a
+    person_b = get_canonical_title(person_b) or person_b
+    # Tier 0: Check Neon PostgreSQL cache first
     cached = check_cache(person_a, person_b, relation_type)
     if cached:
         return cached
@@ -23,6 +25,6 @@ def verify_connection(person_a: str, person_b: str, relation_type: str) -> dict:
 if __name__ == "__main__":
     import json
 
-    a, b, r_type =  "Marie Curie","Albert Einstein", "EVENT"
+    a, b, r_type =  "SRK","Kajol", "WORKED_TOGETHER"
     result = verify_connection(a, b, r_type)
     print(json.dumps(result, indent=2))
